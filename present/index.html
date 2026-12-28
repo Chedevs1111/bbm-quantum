@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-ZA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1a2f">
+<title>BBM Legal — Toyota Quantum wrap designs</title>
+<meta name="description" content="Explore five Toyota Quantum wrap designs in 3D with front, rear and side mockups and proposed artwork sizes.">
+<meta property="og:image" content="https://chedevs1111.github.io/bbm-quantum/quantum-qr/ascend.jpg">
+<link rel="stylesheet" href="show.css">
+<body>
+<div id="show">
+<header>
+<a href="#cover" aria-label="Cover"><img src="../logo.svg" alt="BBM Legal"></a>
+<div><button id="contents">Slides</button><button id="full">Full screen</button><button id="share">Copy link</button></div>
+</header>
+<main>
+<section id="cover">
+<div><span class="eyebrow">Vehicle branding</span>
+<h1>Toyota Quantum<br>wrap designs</h1>
+<p>Five concepts for BBM Legal</p>
+<button class="gold" data-to="1">Start presentation <b>→</b></button>
+</div>
+<img src="../front-views/ascend.jpg" alt="Front mockup of the white, navy and gold Ascend design">
+</section>
+<section hidden id="design">
+<div id="story">
+<span class="eyebrow" id="concept"></span>
+<h2 id="headline"></h2>
+<p id="caption"></p>
+<div id="tabs" aria-label="Design views"><button>3D</button><button>Side</button><button>Front</button><button>Rear</button></div>
+<button id="sizeLink" class="textLink">Artwork sizes ↗</button>
+</div>
+<div id="stage">
+<canvas hidden aria-label="Interactive Toyota Quantum. Drag to rotate."></canvas>
+<img id="still" hidden alt="">
+<div id="stageFoot"><span id="hint"></span><button id="reset">Reset view</button></div>
+</div>
+</section>
+<section id="dims" hidden class="paper">
+<div class="eyebrow">Vehicle reference</div>
+<h2>Quantum 2.8 SLWB GL, 14 seats</h2>
+<p>Toyota’s published dimensions for the super-long-wheelbase bus. Illustrations are approximate.</p>
+<div id="plans">
+<figure id="profile"><div class="line upper"><span>5,915 mm length</span></div>
+<img alt="Illustrative side elevation" id="sideElevation" src="side.png">
+<div class="line axles"><span>3,860 mm wheelbase</span></div></figure>
+<figure id="nose"><div class="line upper"><span>1,950 mm width</span></div>
+<img alt="Illustrative front elevation" id="frontElevation" src="front.png">
+<div class="line high"><span>2,280 mm height</span></div></figure>
+</div>
+<div class="notes"><p>Toyota introduced this bonnet shape in South Africa in 2019. Confirm the van’s year and wheelbase before printing.</p>
+<a href="https://media.cdntoyota.co.za/spec-sheets/Quantum-Bus-GL.pdf" target="_blank" rel="noopener">Toyota specifications ↗</a> &nbsp; <a href="https://www.businessday.co.za/bd/life/motoring/2019-05-23-improved-toyota-minibus-takes-a-quantum-leap/" target="_blank" rel="noopener">Model history ↗</a></div>
+</section>
+<section id="art" class="paper" hidden>
+<div class="eyebrow">All five designs</div>
+<h2>Proposed artwork sizes</h2>
+<p>Width × height in millimetres, including the white border around each QR code</p>
+<div class="artbody">
+<div><div id="areaTabs"><button>Side</button><button>Front</button><button>Rear</button></div>
+<div id="detailRows"></div>
+</div>
+<figure id="marked"><img id="artpic" alt=""><div id="marks"></div></figure>
+</div>
+<div class="notes"><p>Before cutting vinyl, the installer should measure the flat areas, check door seams and wiper travel, and test both QR codes on a full-size proof.</p></div>
+</section>
+<section id="compare" class="paper" hidden>
+<div class="eyebrow">Design review</div>
+<h2>Which wrap suits BBM Legal?</h2>
+<div id="options"></div>
+</section>
+</main>
+<footer>
+<button id="back" aria-label="Previous slide">←</button><span id="page" aria-live="polite"></span>
+<div id="track"></div>
+<button id="next" aria-label="Next slide">Next →</button>
+</footer>
+</div>
+<dialog id="menu"><div><strong>Slides</strong><button id="dismiss">Close ×</button></div><nav></nav></dialog>
+<script src="show.js"></script>
+</body></html>
