@@ -7,12 +7,13 @@ const wraps=[
 ]
 const el=s=>document.querySelector(s), modal=el('dialog'), photo=el('#photo')
 const modes=[...document.querySelectorAll('.controls button')]
-const views=['','-rear','-3d']
+const views=['','-front','-rear','-3d']
 let current=0,mode=0,model,loading
 function go(index,m=mode){location.hash=(index+1)+views[m]}
-function file(i){return (mode===1?'rear-views/':'quantum-qr/')+wraps[i][0].toLowerCase()}
+const folders=['quantum-qr/','front-views/','rear-views/','quantum-qr/']
+function file(i){return folders[mode]+wraps[i][0].toLowerCase()}
 function render(){
- const match=location.hash.match(/^#([1-5])(-rear|-3d)?$/)
+ const match=location.hash.match(/^#([1-5])(-front|-rear|-3d)?$/)
  const prevMode=mode
  current=match?Number(match[1])-1:0
  mode=views.indexOf(match?.[2]||'')
@@ -20,11 +21,11 @@ function render(){
  el('#count').textContent='Concept 0'+(current+1)+' / 05'
  el('h1').textContent=name
  el('p').textContent=desc
- photo.alt=name+' wrap on a Toyota Quantum, '+(mode===1?'rear':'side')+' view. '+desc
+ photo.alt=name+' wrap on a Toyota Quantum, '+(['side','front','rear','side'][mode])+' view. '+desc
  photo.src=file(current)+'.jpg'
  el('dialog img').src=photo.src
  el('dialog img').alt=photo.alt
- el('dialog span').textContent=name
+ el('dialog span').textContent=name+' · '+['Side','Front','Rear','3D'][mode]
  el('#modelFile').href='models/'+name.toLowerCase()+'.glb'
  el('#modelFile').download='BBM-Quantum-'+name+'.glb'
  document.querySelectorAll('nav button').forEach((b,i)=>{
@@ -32,7 +33,7 @@ function render(){
   b.querySelector('img').src=file(i)+'-sm.jpg'
  })
  modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
- const active=mode===2
+ const active=views[mode]==='-3d'
  el('#angles').hidden=!active
  el('#zoom').hidden=active
  el('canvas').hidden=!active
@@ -47,7 +48,7 @@ function render(){
  }
 }
 el('#save').onclick=e=>{
- if(mode===2 && model)e.currentTarget.href=model.snapshot()
+ if(views[mode]==='-3d' && model)e.currentTarget.href=model.snapshot()
 }
 wraps.forEach(([name],i)=>{
  const b=document.createElement('button')
@@ -67,7 +68,7 @@ async function showModel(reset){
  try{
   loading ||= script('three.js').then(()=>script('studio.js?v=5')).then(()=>window.quantumReady)
   model=await loading
-  if(mode!==2)return
+  if(views[mode]!=='-3d')return
   model.paint(current)
   if(reset)model.view(1.02)
   tip.textContent='Illustrative model · Drag to rotate · Scroll to zoom'
