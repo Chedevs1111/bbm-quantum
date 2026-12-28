@@ -8,7 +8,7 @@ const wraps=[
 const el=s=>document.querySelector(s), modal=el('dialog'), photo=el('#photo')
 const modes=[...document.querySelectorAll('.controls button')]
 let current=0, mode=0, model
-function file(i){return 'photos/'+wraps[i][0].toLowerCase()}
+function file(i){return 'quantum-qr/'+wraps[i][0].toLowerCase()}
 function selectWrap(){
  current=/^#[1-5]$/.test(location.hash)?Number(location.hash.slice(1))-1:0
  const [name,desc]=wraps[current]
@@ -26,7 +26,7 @@ function selectWrap(){
 }
 function updateDownload(){
  const save=el('#save')
- save.download='BBM-'+wraps[current][0]+(mode?'-3D':'')+'.png'
+ save.download='BBM-Quantum-'+wraps[current][0]+(mode?'-3D':'')+'.png'
  if(!mode)save.href=file(current)+'.png'
  else save.removeAttribute('href')
 }
@@ -54,17 +54,17 @@ async function changeMode(index){
  el('canvas').hidden=!mode
  updateDownload()
  if(!mode){
-  tip.textContent='AI-generated mockup · Select the image to enlarge'
+  tip.textContent='AI mockup · Enlarge to scan the QR code'
   return
  }
  tip.textContent='Loading 3D model…'
  try{
-  loading ||= script('three.js').then(()=>script('studio.js?v=3')).then(()=>window.quantumReady)
+  loading ||= script('three.js').then(()=>script('studio.js?v=4')).then(()=>window.quantumReady)
   model=await loading
   if(index!==mode)return
   model.paint(current)
   model.view([0,-.59,0,1.57][index])
-  tip.textContent='Drag to rotate · Scroll to zoom · Confirm dimensions before printing'
+  tip.textContent='Illustrative 3D model · Drag to rotate · Scroll to zoom'
  }catch{
   changeMode(0)
   tip.textContent='3D unavailable. Try a browser with WebGL enabled.'
