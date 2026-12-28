@@ -46,7 +46,7 @@ const script=src=>new Promise((resolve,reject)=>{
  const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)
 })
 function model(){
- if(!modelPromise)modelPromise=script('../three.js').then(()=>script('../studio.js?v=6')).then(()=>{
+ if(!modelPromise)modelPromise=script('../three.js').then(()=>script('vehicle.js?v=1')).then(()=>{
   if(!window.quantumReady)throw Error('WebGL unavailable')
   return window.quantumReady
  })
@@ -72,18 +72,23 @@ async function design(reset=true){
  try{
  const m=await model()
  if(id!==serial)return
+ const maps=await m.getMaps(variant)
+ if(id!==serial)return
  im.hidden=true;q('canvas').hidden=false
  stage.classList.remove('photo')
- m.paint(variant)
- if(reset)m.view(-.59)
+ if(reset)m.view(.42)
+ m.paint(variant,maps)
  q('#reset').hidden=false
- q('#hint').textContent='Drag to rotate'
+ q('#hint').textContent=matchMedia('(pointer: coarse)').matches?'Drag to rotate · Pinch to zoom':'Drag to rotate · Scroll to zoom'
  }catch{
- if(id===serial)q('#hint').textContent='3D unavailable. Showing the side mockup.'
+ if(id===serial){
+  im.hidden=false;q('canvas').hidden=true;stage.classList.add('photo')
+  q('#hint').textContent='3D unavailable. Showing the side mockup.'
+ }
  }
 }
 all('#tabs button').forEach((b,i)=>b.onclick=()=>{mode=i;design()})
-q('#reset').onclick=async()=>{(await model()).view(-.59)}
+q('#reset').onclick=async()=>{(await model()).view(.42)}
 function artwork(){
  pressed('#areaTabs',area)
  q('#art h2').textContent=['Side artwork sizes','Front artwork sizes','Rear artwork sizes'][area]
@@ -106,10 +111,13 @@ function artwork(){
 }
 all('#areaTabs button').forEach((b,i)=>b.onclick=()=>jump(i+7))
 async function dimensions(){
+ const id=serial
  try{
   const m=await model()
-  if(slide!==6)return
-  m.paint(variant)
+  if(id!==serial)return
+  const maps=await m.getMaps(variant)
+  if(id!==serial)return
+  m.paint(variant,maps)
   const shots=m.elevations()
   q('#sideElevation').src=shots[0]
   q('#frontElevation').src=shots[1]

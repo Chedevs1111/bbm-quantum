@@ -153,3 +153,8 @@ footer{gap:4vw}
 #dims .notes a{font-size:12px}
 }
 @media(min-aspect-ratio:11/10) and (max-aspect-ratio:3/2) and (min-width:761px){#cover img{object-fit:contain}#cover{grid-template-columns:40% 60%}}
+#stage:not(.photo){background:#c7baa9 url(court.jpg) center center/cover no-repeat}
+#stage:not(.photo) #hint{background:#0f1b31db;padding:7px 11px;color:white;border-radius:3px}
+#stage:not(.photo) #reset{background:#fffe}
+.axles{width:61.8%;left:19.45%}
+#profile>.upper{width:94.6%;left:2.7%}
