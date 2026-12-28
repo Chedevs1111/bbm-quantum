@@ -66,13 +66,14 @@ nav{grid-template-columns:repeat(3,1fr);gap:8px}
 nav button{font-size:15px}
 footer{font-size:12px;align-items:start;flex-direction:column}
 }
+#angles{margin:12px 0;text-align:center} #angles button{padding:9px 12px;background:white;border:1px solid #ccd0d8;border-radius:7px;margin:2px} #angles button:hover{background:#101d34;color:white} @media(max-width:580px){#angles button{padding:8px;font-size:12px}.controls button,.controls a{padding:10px 1.5vw}}
 </style>
 <header><div><img src="logo.svg" alt="BBM Legal"><span>Toyota Quantum / Wrap concepts</span></div></header>
 <main>
 <section>
 <div aria-live="polite"><small id="count"></small><h1></h1><p></p></div>
 <div class="controls"><div role="group" aria-label="View">
-<button>Mockup</button><button>3D</button><button>Side</button><button>Rear</button>
+<button>Side photo</button><button>Rear photo</button><button>3D</button>
 </div><a id="save" download>Save PNG ↓</a></div>
 </section>
 <div class="gallery">
@@ -82,8 +83,8 @@ footer{font-size:12px;align-items:start;flex-direction:column}
 </div>
 <nav aria-label="Choose a wrap"></nav>
 </div>
-<footer><span id="tip"></span><a href="quantum-qr/bbm-qr.png" download="BBM-QR.png">Download QR ↓</a><a href="https://bbm.africa">bbm.africa ↗</a></footer>
+<div id="angles" hidden><button>Rear angle</button><button>Back</button><button>Side</button><button>Front angle</button></div><footer><span id="tip"></span><a id="modelFile" download>Download 3D (.glb) ↓</a><a href="quantum-qr/bbm-qr.png" download="BBM-QR.png">Download QR ↓</a><a href="https://bbm.africa">bbm.africa ↗</a></footer>
 </main>
 <dialog aria-label="Full size mockup"><img alt=""><div><button aria-label="Previous design">←</button><span></span><button aria-label="Next design">→</button><button aria-label="Close">Close ×</button></div></dialog>
-<script src="gallery.js?v=4"></script>
+<script src="gallery.js?v=5"></script>
 </html>

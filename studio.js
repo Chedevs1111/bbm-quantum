@@ -35,6 +35,24 @@ box(0,.24,0,5.21,.13,1.78,K)
 for(let j=0;j<3;j++)box(-2.761,.815-j*.076,0,.022,.032,1.04,chrome)
 for(let [w,h,y] of [[.104,.067,.831],[.033,.061,.831],[.085,.029,.863]]){
 let a=ring(-2.787,y,0,w,.008,chrome);a.rotation.y=Math.PI/2;a.scale.y=h/w}
+// Rear hatch, wiper, chrome guard rails and tow ball
+bar([2.742,1.932,-.218],[2.75,1.889,.04],.014,K)
+bar([2.742,1.915,-.11],[2.742,1.915,.325],.012,K)
+box(2.766,1.127,0,.042,.064,.832,chrome)
+for(let [w,h,y] of [[.082,.048,1.224],[.021,.044,1.224],[.062,.019,1.244]]){
+ let a=ring(2.773,y,0,w,.007,chrome);a.rotation.y=Math.PI/2;a.scale.y=h/w
+}
+for(let side of [1,-1]){
+ for(let level of [.286,.39]){
+  bar([2.812,level,side*.32],[2.812,level,side*.865],.034,chrome)
+  oval(2.812,level,side*.865,.034,.034,.034,K)
+ }
+ box(2.758,.338,side*.297,.17,.18,.065,K)
+}
+box(2.8,.316,0,.11,.122,.6,K)
+box(2.888,.33,0,.174,.05,.071,chrome)
+bar([2.946,.33,0],[2.946,.419,0],.024,chrome)
+oval(2.946,.433,0,.044,.044,.044,chrome)
 // Tapered bonnet and high passenger roof
 let rows=[[0,-2.65,2.63,.91],[.047,-2.742,2.724,.954],[.21,-2.765,2.747,.968],[.32,-2.765,2.75,.974],[.35,-2.73,2.75,.975],[.4,-2.75,2.75,.978],[.64,-2.75,2.75,.98],[.83,-2.7,2.75,.985],[.94,-2.54,2.75,.985],[1.04,-2.235,2.75,.982],[1.1,-2.17,2.743,.97],[1.68,-1.6,2.709,.923],[1.76,-1.51,2.7,.915],[1.8,-1.45,2.69,.92],[1.82,-1.42,2.685,.91],[1.93,-1.25,2.65,.879],[1.974,-1.13,2.59,.838],[2,-1.05,2.52,.73]]
 let panels=[]
@@ -94,10 +112,70 @@ label('bbm.africa',x,571,37,light?N:G)
 rect(pos(1095)-234,660,468,52,N)
 label('DIVORCE MEDIATION',pos(1095),698,36,W)
 }else if(q===1){
-rect(0,401,800,399,i===3?W:N);glass(84,105,632,286);c.drawImage(logo,141,147,518,201)
-for(let x of [30,703]){rect(x,420,67,207,'#aa1726');rect(x,505,67,48,W)}
-c.drawImage(qrMark,172,427,132,132);label('083 762 7112',478,490,39,i===3?N:W);label('bbm.africa',478,537,37,i===3?N:G)
-rect(264,601,272,70,W);label('BBM LEGAL',400,652,38,N)
+
+const white=i===3
+rect(0,0,800,800,white?W:N)
+if(i===0){
+ rect(0,94,800,6,G)
+ for(let j=0;j<5;j++){
+  c.beginPath();c.moveTo(0,641+j*17);c.quadraticCurveTo(400,796+j*4,800,641+j*17)
+  c.lineWidth=3;c.strokeStyle=G;c.stroke()
+ }
+}
+if(i===1){
+ for(let j of [0,1]){
+  c.save()
+  if(j){c.translate(800,0);c.scale(-1,1)}
+  path('M0 0H255L0 235Z M0 550L245 800H0Z',G)
+  path('M0 0H196L0 182Z M0 620L189 800H0Z',W)
+  c.restore()
+ }
+}
+if(i===2){
+ for(let j=0;j<5;j++){
+  let t=292+j*48
+  rect(t,26,27,71,G);rect(t-6,21,39,8,G);rect(t-5,91,37,8,G)
+ }
+ rect(0,703,800,97,G)
+}
+if(i===3){
+ path('M0 565 Q400 806 800 565 V800H0Z',G)
+ path('M0 592 Q400 835 800 592 V800H0Z',N)
+}
+if(i===4){
+ rect(0,0,800,351,G)
+ for(let j=0;j<4;j++){
+  let x=j*57
+  path('M'+x+' 800 l-165 -195 h30 l165 195Z M'+(800-x)+' 800 l165 -195 h-30 l-165 195Z',G)
+ }
+}
+glass(65,122,670,254)
+rect(313,137,115,7,'#b1181e')
+c.drawImage(logo,186,152,428,166)
+label('DIVORCE MEDIATION',400,346,23,W)
+for(let j of [0,1]){
+ c.save();if(j){c.translate(800,0);c.scale(-1,1)}
+ rect(15,330,55,258,'#640918');rect(21,336,43,240,'#c31626')
+ rect(20,462,45,88,'#d0d3d7')
+ for(let k=0;k<22;k++)rect(22,342+10*k,40,4,'#fff3')
+ c.restore()
+}
+rect(243,429,314,149,'#0006');rect(281,467,238,83,K)
+label('BBM',400,531,58,W)
+label('083 762 7112',159,487,23,white?N:W)
+label('bbm.africa',159,522,27,white?N:G)
+label('Quantum',145,567,20,white?K:S)
+c.imageSmoothingEnabled=false
+c.drawImage(qrMark,586,446,132,132)
+c.save()
+c.beginPath();c.roundRect(86,597,628,88,10);c.clip()
+rect(86,597,628,88,'#ffbb00')
+for(let j=-3;j<=3;j++){
+ let x=400+j*108
+ path('M'+x+' 594 l-66 94 h48 l66 -94 Z','#d31716')
+ if(j>=0){rect(x,594,108,94,'#ffbb00');path('M'+x+' 594 l66 94 h48 l-66 -94 Z','#d31716')}
+}
+c.restore()
 }else{
 
 glass(57,102,686,290)
@@ -125,7 +203,7 @@ rect(284,629,232,64,W);label('BBM LEGAL',400,674,34,N)
 let angle=-.57,pitch=.105,zoom=1,id=0
 function draw(){if(canvas.hidden)return;
 let a=canvas.clientWidth/canvas.clientHeight;r.setSize(canvas.clientWidth,canvas.clientHeight,false);cam.aspect=a;cam.updateProjectionMatrix()
-let d=Math.max(6.95,12.2/a)*zoom;cam.position.set(d*Math.sin(angle)*Math.cos(pitch),1.1+d*Math.sin(pitch),d*Math.cos(angle)*Math.cos(pitch));cam.lookAt(0,1.1,0);r.render(scene,cam)}
+let d=Math.max(6.95+1.1*Math.abs(Math.sin(angle)),12.2/a)*zoom;cam.position.set(d*Math.sin(angle)*Math.cos(pitch),1.1+d*Math.sin(pitch),d*Math.cos(angle)*Math.cos(pitch));cam.lookAt(0,1.1,0);r.render(scene,cam)}
 function view(t){angle=t;pitch=t===-.59?.14:.02;zoom=1;draw()}
 canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){angle-=e.movementX*.009;pitch=Math.max(0,Math.min(.6,pitch+e.movementY*.007));draw()}}
