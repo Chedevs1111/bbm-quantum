@@ -1,9 +1,89 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>BBM Legal • Quantum collection</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBM Legal | Toyota Quantum wrap gallery</title>
+<meta property="og:image" content="https://chedevs1111.github.io/bbm-quantum/photos/signature.jpg">
+<meta name="description" content="Compare five BBM Legal vehicle wraps in photorealistic mockups and an interactive 3D viewer.">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#112039;background:#f6f5f1;font:15px Arial}header,section,nav,footer{display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:12px}header{background:#0f172a;color:#edcf77;height:76px}header img{width:128px}small,header,footer{font:bold 11px Arial;letter-spacing:2px;text-transform:uppercase}main{background:radial-gradient(ellipse at 50% 38%,white,#e3e5e6);position:relative}section{padding-top:26px}h1{font:normal clamp(32px,4vw,55px) Georgia;margin:6px 0}button{cursor:pointer;background:transparent;border:1px solid #bfc3cb;color:inherit;border-radius:7px;padding:11px 16px;font:inherit}button:hover,button.on{background:#112039;color:white}canvas{display:block;width:100%;height:clamp(290px,49vh,680px);touch-action:none;cursor:grab}aside{text-align:center;padding:0 0 20px;color:#586575;font-size:13px}nav{padding:24px 5vw}nav button{flex:1;text-align:left;font:19px Georgia}i{height:24px;display:block;border-radius:3px;margin-bottom:10px}footer{letter-spacing:1px;color:#606979;line-height:1.6}p{margin:0;color:#526076} @media(max-width:720px){section{display:block}section div+div{margin-top:14px}button{padding:9px;font-size:13px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;padding:14px 5vw}nav button{font-size:16px}header{font-size:9px;letter-spacing:1px}canvas{height:34vh;min-height:220px}footer{font-size:9px}p{font-size:13px}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8f7f3;color:#101d34;font:15px/1.45 Arial,sans-serif}
+header{background:#101a2d;color:#ebce83;border-bottom:2px solid #d4ac4a}
+main,header div{width:min(92%,1460px);margin:auto}
+header div,section,.controls,footer,nav button{display:flex;align-items:center;justify-content:space-between}
+header div{padding:14px 0}
+header img{width:124px}
+header,small{font:bold 11px Arial;letter-spacing:2px;text-transform:uppercase}
+small{color:#89671e}
+section{margin:clamp(18px,3.4vh,42px) 0 20px;gap:16px}
+h1{font:normal clamp(38px,4vw,58px)/1.12 Georgia;margin:4px 0;letter-spacing:-.03em}
+p{margin:0;color:#536074}
+button,a{cursor:pointer;font:inherit;background:none;border:none;color:inherit;text-decoration:none;padding:0}
+.controls{gap:14px;font-weight:600;font-size:14px}
+.controls div{display:flex;padding:4px;border:1px solid #cdcfd1;border-radius:9px;background:#eeeee9}
+.controls button,.controls a{padding:10px 16px;border-radius:6px}
+.controls button:hover{background:white}
+.controls a{border:1px solid #b3b9c1}
+.controls a:hover,button[aria-pressed=true]{background:#101d34;color:white}
+.controls button[aria-pressed=true]{background:#101d34}
+.gallery{display:grid;grid-template-columns:minmax(0,3.5fr) minmax(230px,1fr);gap:2vw}
+.stage{position:relative;aspect-ratio:16/9;align-self:center;border-radius:11px;overflow:hidden;background:radial-gradient(white,#dee1e5)}
+.stage button,.stage img,canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.stage button{cursor:zoom-in}
+.stage img{object-fit:contain}
+canvas{touch-action:none;cursor:grab}
+nav{display:grid;grid-template-rows:repeat(5,1fr);gap:clamp(6px,1vw,16px)}
+nav button{justify-content:flex-start;gap:6%;padding:7px;background:#fff;border:1px solid #dddcd7;border-radius:8px;font:clamp(18px,1.55vw,24px) Georgia;text-align:left}
+nav button:hover{border-color:#bf9029}
+nav img{width:49%;border-radius:4px}
+nav small{display:block;margin-bottom:5px;font-size:10px}
+nav button[aria-pressed=true] small{color:#f3d180}
+footer{margin:16px 0 30px;gap:8px;font-size:13px;color:#546072}
+footer a{font-weight:bold}
+dialog{max-width:98vw;max-height:96vh;border:none;padding:0;background:#101a2d;color:white;border-radius:10px}
+dialog::backdrop{background:#060d1bee}
+dialog img{display:block;max-width:96vw;max-height:82vh;object-fit:contain}
+dialog div{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+dialog button{padding:7px 12px;font-size:18px}
+@media(max-width:960px){
+.gallery{display:block}
+nav{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto;margin-top:14px}
+nav button{display:block;text-align:center;padding:5px 5px 9px;font-size:17px}
+nav img{width:100%;display:block;margin-bottom:8px}
+nav small{display:none}
+section{flex-wrap:wrap}
+.controls{gap:10px}
+}
+@media(max-width:580px){
+header img{width:96px}header{font-size:9px;letter-spacing:1px}
+header span{max-width:145px;line-height:1.5;text-align:right}
+section{gap:13px;margin:16px 0 12px}
+p{font-size:13px}
+.controls{font-size:13px;width:100%;gap:3px}
+.controls button,.controls a{padding:10px 2.1vw}
+nav{grid-template-columns:repeat(3,1fr);gap:8px}
+nav button{font-size:15px}
+footer{font-size:12px;align-items:start;flex-direction:column}
+}
 </style>
-<header><img src=logo.svg alt="BBM Legal">Toyota Quantum / Wrap concepts</header>
-<main><section><div><small id=count></small><h1></h1><p></p></div><div><button onclick="view(-.59)">3D</button> <button onclick="view(0)">Side</button> <button onclick="view(1.57)">Rear</button> <button id=save>Save PNG ↓</button></div></section>
-<canvas></canvas><aside>Drag to rotate &nbsp; · &nbsp; Scroll to zoom</aside></main><nav></nav>
-<footer>BBM Legal &nbsp; / &nbsp; bbm.africa <span>Illustrative model · Confirm dimensions before printing</span></footer>
-<script src=three.js></script><script src="studio.js?v=2"></script></html>
+<header><div><img src="logo.svg" alt="BBM Legal"><span>Toyota Quantum / Wrap concepts</span></div></header>
+<main>
+<section>
+<div aria-live="polite"><small id="count"></small><h1></h1><p></p></div>
+<div class="controls"><div role="group" aria-label="View">
+<button>Mockup</button><button>3D</button><button>Side</button><button>Rear</button>
+</div><a id="save" download>Save PNG ↓</a></div>
+</section>
+<div class="gallery">
+<div class="stage">
+<button id="zoom" aria-label="Enlarge mockup"><img id="photo" alt=""></button>
+<canvas hidden aria-label="Interactive 3D Quantum"></canvas>
+</div>
+<nav aria-label="Choose a wrap"></nav>
+</div>
+<footer><span id="tip"></span><a href="https://bbm.africa">bbm.africa ↗</a></footer>
+</main>
+<dialog aria-label="Full size mockup"><img alt=""><div><button aria-label="Previous design">←</button><span></span><button aria-label="Next design">→</button><button aria-label="Close">Close ×</button></div></dialog>
+<script src="gallery.js"></script>
+</html>
